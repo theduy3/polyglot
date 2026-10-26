@@ -9,7 +9,7 @@ tags:
     - gate:operator
     - role:claude
 created_at: 2026-10-26T04:29:14Z
-updated_at: 2026-10-26T17:34:58Z
+updated_at: 2026-10-26T23:36:07Z
 parent: polyglot-f5m1
 blocked_by:
     - polyglot-7nl9
@@ -41,7 +41,7 @@ Deliverable: `docs/prd/` with `prd.md` and the spec files it names. Do not start
 - [ ] An operator approval line (date + quote) is added here before Phase 3 may start.
 
 ## Progress
-- 2026-10-25: PRD written in-session (same route as Phase 1; the fleet cannot target this repo yet). File: `docs/prd/prd.md`, branch `phase-2-prd`. 99 FRs, 20 NFRs, 7 unresolved items (U-1 to U-7). Fleet reviewer/verifier pass NOT run; the operator is the reviewer.
+- 2026-10-25: PRD written in-session (same route as Phase 1; the fleet cannot target this repo yet). File: `docs/prd/prd.md`, branch `phase-2-prd`. 102 FRs, 20 NFRs. Operator answers 2026-10-25 added (Hostinger Docker hosting, EN/KO/VI interface, optional grandparent accounts, Android tablet launcher APK, French reminders at 24 months and age 3, nicknames at setup). Open: U-1 (paid-service budget), U-4 (parents' phones), U-8 (non-Canadian data region), U-9 (grandparent accounts in R1). Fleet reviewer/verifier pass NOT run; the operator is the reviewer.
 - Operator approval: PENDING. Add here as `Approved YYYY-MM-DD: "<quote>"`. Phase 3 (polyglot-aqbb) stays blocked until then.
 
 ## evidence

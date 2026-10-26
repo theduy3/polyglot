@@ -86,8 +86,8 @@ No measure rewards more screen time or more app opens.
 | **Victoria** | Born 2025-06-03. 17–28 months during the plan. Daycare in English on weekdays. Hears KO from Mom and VI from Dad, 30+ minutes each a day. | Warm play, familiar voices, being understood in any language | Pressure to speak, being corrected, screens that replace people | Learner. Uses only the co-used voice book (from 24 months by default). Has no account. |
 | **Jeanette (Mom)** | Korean. Morning routine and breakfast, meals, play, outings, reading, emotional talk. Speaks English with David. | Fresh Korean phrases and songs for each theme; a quick way to note what Victoria did | Long screens, nagging reminders, quizzes | Parent admin. Korean content approver. |
 | **David (Dad)** | Vietnamese (Hanoi). Dinner, play, bath, bedtime, family conversations, weekends. Victoria calls him "bố". | Natural Northern Vietnamese phrases for dinner, bath, and bedtime; Zalo calls with his parents | Southern words, wrong tones in TTS, guilt on late-work days | Parent admin. Vietnamese content approver. |
-| **Korean grandparents** | Live in Vancouver. Use KakaoTalk. | Songs (곰 세 마리), stories, photo album, pretend play, in-person visits | Complex technology | No account. Receive prompts in Korean from a parent. Their voices can be recorded or uploaded. |
-| **Vietnamese grandparents** | Live in Vietnam (Hanoi time). Use Zalo. | Songs (Con cò bé bé), cooking words, family talk, video calls | Complex technology; calls at bad hours | No account. Receive prompts in Vietnamese from a parent. Their Zalo voice messages can be uploaded. |
+| **Korean grandparents** | Live in Vancouver. Use KakaoTalk. | Songs (곰 세 마리), stories, photo album, pretend play, in-person visits | Complex technology | Receive prompts in Korean from a parent. **Optional** grandparent account with the dashboard in Korean (FR-100, FR-101). Their voices can be recorded or uploaded. |
+| **Vietnamese grandparents** | Live in Vietnam (Hanoi time). Use Zalo. | Songs (Con cò bé bé), cooking words, family talk, video calls | Complex technology; calls at bad hours | Receive prompts in Vietnamese from a parent. **Optional** grandparent account with the dashboard in Vietnamese (FR-100, FR-101). Their Zalo voice messages can be uploaded. |
 | **Daycare** | English. | — | — | Context only. The product never contacts daycare. |
 
 ### 2.1 Roles
@@ -98,6 +98,7 @@ No measure rewards more screen time or more app opens.
 | Content approver | Jeanette for KO; David for VI | Mark phrases "approved" in their language | P |
 | Speaker | Parents, grandparents | Their recordings can be stored, after a consent record (FR-045) | C |
 | Child mode | A device mode, not a person | Plays approved voice-book content only | C |
+| Grandparent (optional account) | Korean and Vietnamese grandparents | Limited rights (FR-101) | C (operator) / U (release, U-9) |
 | Other caregiver (for example a babysitter) | — | — | Later (U-6) |
 
 ---
@@ -171,6 +172,7 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | FR-073 – FR-082 | Speech and audio | §12 |
 | FR-083 – FR-091 | AI functions | §13 |
 | FR-092 – FR-099 | Privacy and safeguarding | §15 |
+| FR-100 – FR-102 | Added after the operator's answers (2026-10-25): interface language, grandparent role, Android tablet launcher | §7.4, §9, §6.3 |
 
 ---
 
@@ -179,7 +181,7 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | ID | Requirement | Acceptance criterion | Status | Release |
 |---|---|---|---|---|
 | NFR-001 | Child mode never accesses the microphone or camera. No recording of Victoria's voice is stored. | In a full child-mode session on each supported platform, no permission prompt appears. A code review finds no capture call in child mode. | C | R2 |
-| NFR-002 | Family data is stored and processed in Canada where a service offers it. Every exception is listed in the service register (FR-096). | Phase 3 service register lists each service, its region, and the reason for any non-Canadian region. | P | R1 |
+| NFR-002 | Family data is stored and processed in Canada where a service offers it. Every exception is listed in the service register (FR-096). **Operator constraint (2026-10-25):** the product runs on the family's existing Hostinger hosting, in a Docker container. Hostinger lists no Canadian data centre (VPS regions: USA, Europe, Asia, Brazil), so the main data store will be outside Canada unless the operator chooses otherwise (U-8). | Phase 3 service register lists each service, its region, and the reason for any non-Canadian region. | C (hosting) / U (region, U-8) | R1 |
 | NFR-003 | All family data and recordings are encrypted in transit and at rest. | A security review confirms both for every store and every network path. | C | R1 |
 | NFR-004 | Parent sign-in is phishing-resistant or uses a second factor. Sessions end after 30 days without use and can be revoked from settings. | Test: sign-in without the second factor fails; a revoked session loses access at its next request. | P | R1 |
 | NFR-005 | The Today view is usable within 2 seconds on a mid-range phone on a 4G connection (75th percentile). | Measured on the family's own phones in a test before R1. | P | R1 |
@@ -188,7 +190,7 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | NFR-008 | The dashboard meets WCAG 2.2 level AA. | An accessibility audit before R1. | P | R1 |
 | NFR-009 | Child-mode touch targets are at least 25% of the shorter screen side (2–4 tiles) and at least 12% (5–6 tiles), with gaps between tiles. | Layout check on the family devices at each tile count. | P | R2 |
 | NFR-010 | All audio is levelled to one loudness target, so no clip is much louder than another. The in-app level never goes above that target. A parent sets the level. | Measurement: every stored clip is within ±2 dB of the target. | P | R1 |
-| NFR-011 | Supported platforms: the latest two major versions of iOS/iPadOS (as a Home Screen web app) and Android with its default browser; desktop browsers for the dashboard. | Test matrix in Phase 3, run before each release. | P | R1 |
+| NFR-011 | Supported platforms: **the family's Android tablet through the launcher app (FR-102)** for the voice book and the dashboard; the parents' phones (platform to confirm, U-4) for the dashboard and reminders; desktop browsers for the dashboard. Support covers the latest two major OS versions. | Test matrix in Phase 3, run on the real devices before each release. | C (tablet) / U (phones) | R1 |
 | NFR-012 | No logged observation, status change, or recording is lost. There is a daily backup, and a restore is tested before R1 and every 3 months. | A restore drill brings back a test family completely. | P | R1 |
 | NFR-013 | The planner is deterministic: the same family state on the same date gives the same plan. | Run the golden fixture (§11.6) 100 times; every output is the same. | C | R1 |
 | NFR-014 | Adding a language (for example French) needs content and settings only, with no change to the structure of the family data. | A design review in Phase 3 shows that French can be turned on by configuration. | C | R1 |
@@ -197,7 +199,7 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | NFR-017 | The monthly running cost stays within the operator's budget. | Phase 3 cost estimate is below the budget in U-1. | U | R1 |
 | NFR-018 | Planner settings (review gaps, caps, pause limits, maximum activities) are configuration values, not fixed in code. | A parent changes a value in settings, and the next plan uses it. | P | R1 |
 | NFR-019 | A typical observation is logged in 3 taps or fewer and within 10 seconds. A parent reads the Today view in about 20 seconds. | A usability check with Jeanette and David before R1. | P | R1 |
-| NFR-020 | The dashboard interface is in English. Hangul and Vietnamese diacritics show correctly everywhere: screens, notifications, calendar events, printed cards, and exports. | A test string set ("다 먹었어", "Con muốn uống nước à?", "bà nội") renders correctly on every output. | P (UI language, see U-2) | R1 |
+| NFR-020 | The dashboard interface is available in **English, Korean, and Vietnamese** (FR-100); English is the default. Hangul and Vietnamese diacritics show correctly everywhere: screens, notifications, calendar events, printed cards, and exports. | A test string set ("다 먹었어", "Con muốn uống nước à?", "bà nội") renders correctly on every output, in each interface language. | C | R1 |
 
 ---
 
@@ -229,6 +231,14 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | FR-012 | A page can carry a two-word phrase ("more rice") instead of a single word, from the April theme onward. | A parent assigns a phrase recording to a page; it plays. | C | R2 |
 | FR-013 | No rewards, stars, streaks, counters, levels, or praise animations. After a page plays, nothing else plays until the next tap. | Visual and behaviour review: none of these elements exists; nothing plays without a tap. | C | R2 |
 | FR-014 | Child mode never asks for microphone or camera permission and never records (same as NFR-001). | See NFR-001. | C | R2 |
+
+### 6.3 Android tablet launcher
+
+The family uses an **Android tablet** for the voice book. The operator asked for an Android app (APK) that works as the tablet's launcher and goes straight into the product (2026-10-25). Building it is Phase 4 work; this section only states the requirement.
+
+| ID | Requirement | Acceptance criterion | Status | Release |
+|---|---|---|---|---|
+| FR-102 | **Tablet launcher app**: an Android app that can be set as the tablet's home (launcher) app. When the tablet starts or the home button is pressed, it opens the product directly. It shows the parent dashboard sign-in or, after a parent starts it, the voice book (FR-001). In the voice book, Android's home, back, and recent-apps buttons do not leave the app; only the parent gate (FR-005) does. A parent can reach Android settings and switch back to the normal launcher behind the same parent gate. The launcher app never uses the microphone or camera in child mode (NFR-001). | Tests on the family tablet: after a restart the product opens directly; in the voice book, home/back/recent do not leave; the parent gate opens Android settings; changing the default launcher back works. | C | R2 (child mode) / R1 (dashboard if the tablet is also used by parents) |
 
 ---
 
@@ -267,6 +277,12 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | FR-031 | **"Talk with your doctor" page**: static content with when to talk to Victoria's doctor; a short summary of CDC milestones at 18 months, 2 years, and 30 months, with links; the CPS screen-time guidance link; and a BC health contact (HealthLink BC, 8-1-1). The page shows **no Victoria data**. It is linked from the log, the review, and the concern note. | Visual review: no family data on the page; the links work; the content shows a "last checked" date. | C | R1 |
 | FR-032 | The log, the review, the summary, and the milestone page all show: "This is a family record, not a test or a diagnosis." | Visual review of each of the 4 screens. | C | R1 |
 
+### 7.4 Interface language
+
+| ID | Requirement | Acceptance criterion | Status | Release |
+|---|---|---|---|---|
+| FR-100 | Each adult chooses the dashboard interface language: **English, Korean, or Vietnamese** (default English). The choice changes menus, labels, help text, reminders, and printed cards for that adult. Learning content (phrases for Victoria) does not change: Korean phrases stay Korean and Vietnamese phrases stay Vietnamese. Every Korean interface text is approved by Jeanette and every Vietnamese interface text by David before release (the same rule as FR-056). Each phrase still shows its meaning in the adult's interface language. | Test: switch to Korean, then Vietnamese; every screen in §16.1 shows no untranslated text; Victoria's phrases stay the same; the meanings change language. | C | R1 |
+
 ---
 
 ## 8. Reminder and scheduling requirements
@@ -293,8 +309,9 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | FR-043 | The family space has two parent admins, Jeanette and David, with equal rights. | Both can do every action in §7, §8, §10, §12, §15. | C | R1 |
 | FR-044 | Joining is by invitation only. There is no public sign-up into the family space. | An uninvited sign-in cannot see any family data. An invitation expires after 7 days. | C (invite only) / P (7 days) | R1 |
 | FR-045 | **Recording consent**: before any recording of a person is saved, a consent record exists for that speaker: who, the date, and how consent was given. For a grandparent, a parent records the consent that the grandparent gave. | Test: saving a recording for a speaker without consent is blocked with a clear message. | C | R1 |
-| FR-046 | Grandparents have no accounts in R1. Content for them reaches them through a parent (share text, a voice message, or a printed card). | No grandparent sign-in exists in R1. | C | R1 |
+| FR-046 | Content for grandparents reaches them through a parent (share text, a voice message, or a printed card). A grandparent account is **optional** (FR-101); no grandparent ever needs one. | Every grandparent prompt can be shared and printed without a grandparent account. | C (revised by the operator 2026-10-25) | R1 |
 | FR-047 | Child mode can read only approved voice-book content. It cannot read the log, the plan, reviews, or settings. | A security test from child mode cannot reach any of these. | C | R2 |
+| FR-101 | **Grandparent account (optional)**: a parent can invite a grandparent. The grandparent signs in with the same strong sign-in as parents (NFR-004) and uses the dashboard in their chosen language (FR-100). A grandparent can: see the week plan and their side's prompts; log a grandparent contact; log an observation; record or upload their own voice with consent already on file. A grandparent cannot: change the plan, content, or settings; see other adults' consent records; export or delete data; start child mode. | Security tests: each allowed action works; each blocked action is refused. A parent can remove the account, and the grandparent's recordings follow FR-048. | C (operator) / U (release, U-9) | U-9 (default R1) |
 | FR-048 | Either parent can delete any speaker's recordings. If a speaker withdraws consent, a parent records it, and all that speaker's recordings are removed from use at once and deleted from storage and backups within 30 days. | Test: after withdrawal, the recordings never play; storage shows them gone within 30 days. | C (withdrawal) / P (30 days) | R1 |
 
 ---
@@ -607,7 +624,7 @@ Each scenario must pass before its release.
 
 ### 19.1 R1 — Parent core
 
-Today, Tomorrow, Week; activity status and swap; quick log (tap) and log view; monthly review; doctor page; routine slots; reminders (push where supported, calendar feed); away and light days; content model with the starter set and themes; content approval; family overrides; parent and grandparent recordings with consent; TTS fallback after approval; grandparent prompts (share, print), call planner, contact log; the planner and dinner guide with the golden fixture; export and deletion; service register; offline Today view.
+Today, Tomorrow, Week; activity status and swap; quick log (tap) and log view; monthly review; doctor page; routine slots; reminders (push where supported, calendar feed); away and light days; content model with the starter set and themes; content approval; family overrides; parent and grandparent recordings with consent; TTS fallback after approval; grandparent prompts (share, print), call planner, contact log; the interface in English, Korean, and Vietnamese (FR-100); optional grandparent accounts (FR-101, if U-9 is accepted); the tablet launcher app for the dashboard (FR-102, dashboard part); the planner and dinner guide with the golden fixture; export and deletion; service register; offline Today view.
 
 FRs: all FRs not listed under R2 or Later.
 
@@ -615,13 +632,13 @@ FRs: all FRs not listed under R2 or Later.
 
 ### 19.2 R2 — By 2027-06-03 (24 months)
 
-The family voice book (FR-001 to FR-014, FR-047, FR-098), offline child mode (NFR-006, NFR-007 child part, NFR-009); the parent voice note to log (FR-082) with AI extraction (FR-085) and the AI guards (FR-087 to FR-091).
+The family voice book (FR-001 to FR-014, FR-047, FR-098) with the tablet launcher's child-mode lock (FR-102), offline child mode (NFR-006, NFR-007 child part, NFR-009); the parent voice note to log (FR-082) with AI extraction (FR-085) and the AI guards (FR-087 to FR-091).
 
 If the parents want the voice book for co-use before June (FR-003), R2 can come earlier. The scope stays the same.
 
 ### 19.3 Later
 
-AI phrase drafts (FR-084); AI monthly summary draft (FR-086); light grandparent accounts; another caregiver role; optional memory clips of Victoria (only by parent choice, never sent to speech AI); a total-across-languages chart; email summaries.
+AI phrase drafts (FR-084); AI monthly summary draft (FR-086); another caregiver role; optional memory clips of Victoria (only by parent choice, never sent to speech AI); a total-across-languages chart; email summaries.
 
 ### 19.4 Deferred or rejected
 
@@ -641,13 +658,15 @@ AI phrase drafts (FR-084); AI monthly summary draft (FR-086); light grandparent 
 
 | ID | Question | Recommended default | Needed by |
 |---|---|---|---|
-| U-1 | What is the maximum monthly running cost you accept (hosting, storage, TTS, AI)? | Ask for a number. Without it, Phase 3 designs for the lowest-cost option that meets the NFRs. | Phase 3 |
-| U-2 | Interface language of the dashboard | English, because you and Jeanette use English together. Content stays in Korean and Vietnamese. | Phase 3 |
-| U-3 | Grandparent prompts in the grandparents' language (Korean and Vietnamese) | Yes, approved by the matching parent (FR-058) | R1 content |
-| U-4 | Which devices does the family use? (iPhone or Android for each parent; a tablet for the voice book?) | Test on the real devices (NFR-011) | Phase 3 |
-| U-5 | French revisit reminder in June 2027 and at about 3 years | Yes, one dashboard note at each point | R2 |
+| U-1 | Monthly running cost | **Partly answered (2026-10-25):** hosting uses the family's existing Hostinger plan (another Docker container), so hosting adds no new cost. Still open: a monthly limit for paid services (TTS, AI, speech-to-text). Default: free or lowest-cost options; AI features stay off. | Phase 3 |
+| U-2 | Interface language of the dashboard | **Answered:** English by default, with Korean and Vietnamese available for each adult, so grandparents can use it (FR-100, NFR-020). | Closed |
+| U-3 | Grandparent prompts in the grandparents' language | **Accepted with U-2:** Korean prompts for the Korean side, Vietnamese for the Vietnamese side (FR-058). | Closed |
+| U-4 | Devices | **Partly answered:** an Android tablet with a launcher app (FR-102). Still open: iPhone or Android for each parent's phone (this affects reminders, A-5). | Phase 3 |
+| U-5 | French revisit reminder | **Answered: yes**, a dashboard note in June 2027 and at age 3 (June 2028). | Closed |
 | U-6 | Another caregiver role (for example, a babysitter) | Later | Later |
-| U-7 | Victoria's nickname or the family's names for the grandparents (overrides, FR-053) | The parents enter them during setup | R1 setup |
+| U-7 | Victoria's nickname and the family names for the grandparents | **Answered:** the parents enter them at setup (FR-053). | Closed |
+| U-8 | Data region: Hostinger has no Canadian data centre. Accept a US or other region for the family's data and recordings? | Accept, with the nearest region (USA) and everything else in NFR-003 and §15 unchanged. The service register (FR-096) records it. | Phase 3 |
+| U-9 | When do grandparent accounts (FR-101) arrive? | R1, because the interface languages (FR-100) are already in R1 and the role is small. | Phase 3 |
 
 ### 20.2 Assumptions (A)
 
@@ -684,7 +703,9 @@ Every Phase 1 recommendation is accepted unless the table says otherwise.
 | H3 — Child screen off by default before 24 months; optional co-use | Accepted | FR-003; FR-004; FR-098 |
 | H4 — Replace "miss" rules with exposure + observation rules; keep the 4-day review and quiet return | Accepted | FR-059 to FR-070; FR-025; §11.2 |
 | H5 — Global cap, 2 a day, about 8 a week | Accepted (8 in any 7 days) | FR-063; §11.4 |
-| H6 — No grandparent accounts; KakaoTalk (KO, Vancouver), Zalo (VI, Vietnam) | Accepted | FR-046; FR-040; FR-041; FR-058; FR-080 |
+| H6 — No grandparent accounts; KakaoTalk (KO, Vancouver), Zalo (VI, Vietnam) | **Changed by the operator (2026-10-25):** grandparent accounts are optional, with the dashboard in Korean or Vietnamese. Sharing through a parent stays the default path. | FR-046; FR-101; FR-100; FR-040; FR-041; FR-058; FR-080 |
+| Phase 1 Appendix 2 — "A web app cannot lock a toddler into one app" | **Resolved by the operator:** an Android launcher app (APK) for the family tablet | FR-102; NFR-011 |
+| Phase 1 D.8 — "Data kept in Canada where possible" | Kept as a preference; the operator's existing Hostinger hosting has no Canadian region (U-8) | NFR-002; FR-096 |
 | H7 — Hanoi Vietnamese; Dad = bố | Accepted | FR-052; FR-054; FR-078 |
 | H8 — 30+ minutes a day each; keep English between the parents | Accepted | §1.2; FR-016 (no English prompts); A-1 |
 | H9 — Do not record Victoria | Accepted | FR-014; NFR-001; §19.3 (memory clips only Later, by choice) |
@@ -714,7 +735,9 @@ Every Phase 1 recommendation is accepted unless the table says otherwise.
 | Appendix 3 — Privacy and law notes | Accepted as design practice | §15 |
 | Phase 1 F.1 — Optional LLM monthly summary | Accepted as Later | FR-086 |
 
-No Phase 1 recommendation is rejected.
+No Phase 1 recommendation is rejected. One (H6) was changed by the operator's own decision on 2026-10-25.
+
+Source for the Hostinger regions in NFR-002: Hostinger, *Where are Hostinger servers located?* <https://www.hostinger.com/support/1583267-where-are-hostinger-servers-located/> (accessed 2026-10-25).
 
 ## Appendix B — Coverage of brief §10 Phase 2
 
