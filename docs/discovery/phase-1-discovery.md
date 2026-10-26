@@ -5,7 +5,7 @@
 | Bean | `polyglot-7nl9` (epic `polyglot-f5m1`) |
 | Inputs | [`docs/source/victoria-brief.md`](../source/victoria-brief.md) (the brief, §1–§11) · [`docs/source/victoria-12-month-plan.md`](../source/victoria-12-month-plan.md) (the plan) |
 | Family facts used | Vancouver, BC, Canada. Dad = David (Vietnamese). Mom = Jeanette (Korean). Parents speak English to each other. Operator, 2026-10-25: "i tried to speak to Victoria in vietnames, Jeanette tried korean to victoria, we speak english to each other between David and Jeanette." Follow-up answers, 2026-10-25: the Korean grandparents live in Vancouver and use KakaoTalk; the Vietnamese grandparents live in Vietnam and use Zalo; the family's Vietnamese is from **Hanoi** (Northern); heritage-language use today is "everday at least 30 minutes". |
-| Status | Draft for operator review. **Not approved.** Phase 2 does not start until the operator approves this document in writing. |
+| Status | **Approved by the operator, 2026-10-25: "Phase 1 approved".** Same day: Victoria calls David "bố"; "at least 30 minutes" is for each parent. |
 | Scope limit | Discovery only. This document has no PRD, architecture, database schema, task list, code, or deployment steps (brief §10). |
 
 ## How to read the evidence labels
@@ -36,7 +36,7 @@ Nothing in this document is medical advice or legal advice.
 ### A.2 The problem
 
 1. Both parents speak **English to each other** (operator). Daycare is in **English** every weekday. English input is therefore strong and grows by itself. **[A]**
-2. Each parent already speaks the heritage language with Victoria **every day for at least 30 minutes** (operator follow-up). We read this as each parent, in their own language. This is above the plan's 10–20 minute target. The plan's question, "strengthen an existing language or establish a new daily routine", has its answer: **strengthen an existing routine**. The parents need more variety, theme-based content, and help to keep it steady, not a new habit. **[A]** (the operator to correct if "30 minutes" means both parents together)
+2. Each parent already speaks the heritage language with Victoria **every day for at least 30 minutes** (operator follow-up). The operator confirmed this is for each parent, in their own language. This is above the plan's 10–20 minute target. The plan's question, "strengthen an existing language or establish a new daily routine", has its answer: **strengthen an existing routine**. The parents need more variety, theme-based content, and help to keep it steady, not a new habit.
 3. In bilingual toddlers, vocabulary and grammar in each language relate to the **relative amount of input** in that language (Hoff et al., 2012). **[R]** When a family speaks the majority language at home, the heritage languages need deliberate, planned routines.
 4. So the real problem is **keeping the adult routine rich and steady** as English grows: new words and phrases each month, natural things to say in real moments, and a plan for busy days. One grandparent side is in Vietnam, so Vietnamese also depends on long-distance contact. It is not mainly a toddler-software problem. **[D]**
 
@@ -96,7 +96,7 @@ There is also research on *how* toddlers learn from screens:
 | 3 | Four languages in the brief vs. three in the plan. | There is no French-speaking caregiver. French from an app only would be screen-only exposure, which the research above does not support at this age. | Defer French (see H, decision 2). |
 | 4 | "30 shared concepts, four languages" vs. the plan's 10 functional words. | The plan's November set is mostly **function words and routine phrases** (more, all done, let's go, come here). They come up many times a day. Object nouns (ball, book) come up less often. | The starter set starts from the plan's 10 items, then adds family people and routine objects (see D.5). |
 | 5 | Grandparents "should not need complex technology", but the plan suggests video calls. | The Korean grandparents are in Vancouver (in-person visits are possible). The Vietnamese grandparents are in Vietnam, so **Vietnamese grandparent contact depends on video calls** (Zalo) across a 14–15 hour time difference. | Parents set up the calls and act on behalf of grandparents. No grandparent accounts in the first version (see D.7, H). |
-| 6 | The plan mixes regional Vietnamese. It uses **"Ba"** for Dad (more common in the South; Hanoi usually says "bố") and **"Bóng"** for ball (Northern). | The family is from **Hanoi**, so the product uses Northern words. Wrong regional words in recordings or text-to-speech (TTS) would teach words that the family does not use. | Northern (Hanoi) forms by default. Family recordings come before TTS, and any TTS voice must be Northern (see D.6). David confirms what Victoria calls him ("bố" or "ba"). |
+| 6 | The plan mixes regional Vietnamese. It uses **"Ba"** for Dad (more common in the South; Hanoi usually says "bố") and **"Bóng"** for ball (Northern). | The family is from **Hanoi**, so the product uses Northern words. Wrong regional words in recordings or text-to-speech (TTS) would teach words that the family does not use. | Northern (Hanoi) forms by default. Family recordings come before TTS, and any TTS voice must be Northern (see D.6). Victoria calls David "bố" (operator). |
 | 7 | Some Korean starter forms do not match the English concept. 먹자 / 자자 / 가자 mean "let's eat / sleep / go". 다 했어 means "I finished (doing it)". After a meal, 다 먹었어 is more natural. | The product links one "concept" to words in each language. | Each concept stores a **natural phrase for each situation**, not a 1-to-1 translation. Jeanette confirms the Korean (see D.5). |
 | 8 | English at home between parents is not in the plan. | It adds English input. This is fine, but it makes the heritage routines more important. | The Today view shows only heritage-language prompts for parents. English needs no prompts. **[D]** |
 
@@ -303,7 +303,7 @@ Note: all Vietnamese examples use Northern (Hanoi) forms. David corrects anythin
 | 9 | sleep | sleep | 자자 / 코 자자 | ngủ / đi ngủ | dodo | |
 | 10 | come here | come here | 이리 와 | lại đây | viens ici | |
 | 11 | Mom | Mommy | 엄마 | mẹ | maman | Northern form |
-| 12 | Dad | Daddy | 아빠 | bố (or ba) | papa | Hanoi usually says "bố"; the plan says "Ba". David confirms what Victoria calls him. |
+| 12 | Dad | Daddy | 아빠 | bố | papa | Confirmed by the operator. The plan's "Ba" is replaced. |
 | 13 | Korean grandmother | Grandma | (외)할머니 | bà ngoại | mamie | The Korean grandparents are Mom's parents, so in Vietnamese they are "ngoại". |
 | 14 | Korean grandfather | Grandpa | (외)할아버지 | ông ngoại | papi | |
 | 15 | Vietnamese grandmother | Grandma | 할머니 / 친할머니 | bà nội | mamie | Dad's parents are "nội". |
@@ -392,7 +392,7 @@ These are the 10 deltas listed in bean `polyglot-7nl9`. **None changes the plan 
 | 6 | The CDC table includes 30 months (Dec 2027), after the plan ends. | Keep it as "what comes next", on the separate "when to ask a professional" page. The CDC texts are verified as current (B.2, Sources). | No |
 | 7 | Current language use (operator answer) | **Resolved.** Each parent: every day, at least 30 minutes (A.2). | No |
 | 8 | Video calls vs. "no complex technology" | **Resolved.** Korean grandparents: in person (Vancouver) + KakaoTalk. Vietnamese grandparents: Zalo calls and voice messages that the parents set up. No grandparent accounts. | No |
-| 9 | Regional Vietnamese words | **Resolved.** Northern (Hanoi) forms. Family recordings come first; any TTS voice must be Northern. David confirms "bố" or "ba". | Small confirm only |
+| 9 | Regional Vietnamese words | **Resolved.** Northern (Hanoi) forms. Family recordings come first; any TTS voice must be Northern. Dad = "bố" (confirmed). | No |
 | 10 | Concept ≠ word form | Each concept stores a natural phrase for each situation (D.5). Jeanette confirms the Korean. | Yes, a review of the list |
 
 **Merged responsibility table (delta 2), for sign-off:**
@@ -654,7 +654,7 @@ Only decisions that need the operator are listed. Each has a recommended default
 | 4 | The adaptive rules | Keep the brief's "miss" rules / replace them with the exposure + observation rules in D.2 | **Replace**, but keep the brief's 4-day review and its "quietly reintroduce" rule. |
 | 5 | New-concept cap | Global / per language; the number | **Global, 2 concepts a day, about 8 a week**, editable by the parents. |
 | 6 | Grandparent access | (a) no accounts; parents pass prompts on and upload recordings; (b) light accounts (a link, no password) | **(a)** for the first version. **Answered:** Korean grandparents in Vancouver (KakaoTalk); Vietnamese grandparents in Vietnam (Zalo). See D.7. |
-| 7 | Regional Vietnamese | North / South / mixed | **Answered: Hanoi (Northern).** All Vietnamese content uses Northern forms. Open item: David confirms "bố" or "ba". |
+| 7 | Regional Vietnamese | North / South / mixed | **Answered: Hanoi (Northern).** All Vietnamese content uses Northern forms. Dad = "bố" (confirmed). |
 | 8 | Current language habit | — | **Answered:** every day, at least 30 minutes (A.2). Not answered and not needed for Phase 2: whether the parents want help to speak their heritage languages to each other. Default: keep English between the parents; the product does not prompt it. |
 | 9 | Victoria's own voice | (a) never recorded; (b) optional parent-started memory clips | **(a)** for the first version. **(b)** later, if the family wants it. |
 | 10 | Starter list (D.5) and merged duties (E.2) | — | Operator answered "ok" (2026-10-25). The lists stand as drafts. Jeanette and David can still correct single words in Phase 2. |
