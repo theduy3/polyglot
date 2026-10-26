@@ -1,7 +1,7 @@
 ---
 # polyglot-7nl9
 title: 'Victoria Phase 1: brainstorm and product discovery'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - gate:operator
     - role:claude
 created_at: 2026-10-26T04:28:56Z
-updated_at: 2026-10-26T04:28:56Z
+updated_at: 2026-10-26T04:50:54Z
 parent: polyglot-f5m1
 ---
 
@@ -73,6 +73,10 @@ Do not produce a PRD, architecture, database schema, development plan, tasks, co
 - [ ] Claims about development, screen time, or ASR accuracy cite a current primary source (AAP/WHO/CDC, peer-reviewed papers, vendor docs).
 - [ ] The document contains no implementation code and no architecture decision, only feasibility notes.
 - [ ] An operator approval line (date + quote) is added here before the Phase 2 bean may start.
+
+## Progress
+- 2026-10-25: Draft written in-session (operator chose option A: the fleet cannot target this repo yet). File: `docs/discovery/phase-1-discovery.md`, branch `phase-1-discovery`. Fleet reviewer/verifier pass NOT run; the operator is the reviewer.
+- Operator approval: PENDING. Add here as `Approved YYYY-MM-DD: "<quote>"`. Phase 2 (polyglot-8kty) stays blocked until then.
 
 ## evidence
 PR `evidence:` line: the path of `docs/discovery/phase-1-discovery.md`; a coverage table (brief § → document heading, with no gaps); the source count with links; `npx markdownlint-cli2 docs/discovery/phase-1-discovery.md` exit 0 (or "not run" stated). No typecheck or test gates apply, because the repo has no code. Merge waits for the operator approval line.
