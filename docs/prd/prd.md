@@ -98,7 +98,7 @@ No measure rewards more screen time or more app opens.
 | Content approver | Jeanette for KO; David for VI | Mark phrases "approved" in their language | P |
 | Speaker | Parents, grandparents | Their recordings can be stored, after a consent record (FR-045) | C |
 | Child mode | A device mode, not a person | Plays approved voice-book content only | C |
-| Grandparent (optional account) | Korean and Vietnamese grandparents | Limited rights (FR-101) | C (operator) / U (release, U-9) |
+| Grandparent (optional account) | Korean and Vietnamese grandparents | Limited rights (FR-101) | C (operator), R1 |
 | Other caregiver (for example a babysitter) | — | — | Later (U-6) |
 
 ---
@@ -172,7 +172,7 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | FR-073 – FR-082 | Speech and audio | §12 |
 | FR-083 – FR-091 | AI functions | §13 |
 | FR-092 – FR-099 | Privacy and safeguarding | §15 |
-| FR-100 – FR-102 | Added after the operator's answers (2026-10-25): interface language, grandparent role, Android tablet launcher | §7.4, §9, §6.3 |
+| FR-100 – FR-103 | Added after the operator's answers (2026-10-25): interface language, grandparent role, Android tablet launcher, always-on family display | §7.4, §9, §6.3, §8 |
 
 ---
 
@@ -181,22 +181,22 @@ The full text, acceptance criterion, status, and release of each FR are in the s
 | ID | Requirement | Acceptance criterion | Status | Release |
 |---|---|---|---|---|
 | NFR-001 | Child mode never accesses the microphone or camera. No recording of Victoria's voice is stored. | In a full child-mode session on each supported platform, no permission prompt appears. A code review finds no capture call in child mode. | C | R2 |
-| NFR-002 | Family data is stored and processed in Canada where a service offers it. Every exception is listed in the service register (FR-096). **Operator constraint (2026-10-25):** the product runs on the family's existing Hostinger hosting, in a Docker container. Hostinger lists no Canadian data centre (VPS regions: USA, Europe, Asia, Brazil), so the main data store will be outside Canada unless the operator chooses otherwise (U-8). | Phase 3 service register lists each service, its region, and the reason for any non-Canadian region. | C (hosting) / U (region, U-8) | R1 |
+| NFR-002 | Family data is stored and processed in Canada where a service offers it. Every exception is listed in the service register (FR-096). **Operator constraint (2026-10-25):** the product runs on the family's existing Hostinger hosting, in a Docker container. Hostinger lists no Canadian data centre (VPS regions: USA, Europe, Asia, Brazil), so the main data store will be outside Canada. The operator accepted this (U-8). | Phase 3 service register lists each service, its region, and the reason for any non-Canadian region. | C | R1 |
 | NFR-003 | All family data and recordings are encrypted in transit and at rest. | A security review confirms both for every store and every network path. | C | R1 |
 | NFR-004 | Parent sign-in is phishing-resistant or uses a second factor. Sessions end after 30 days without use and can be revoked from settings. | Test: sign-in without the second factor fails; a revoked session loses access at its next request. | P | R1 |
-| NFR-005 | The Today view is usable within 2 seconds on a mid-range phone on a 4G connection (75th percentile). | Measured on the family's own phones in a test before R1. | P | R1 |
+| NFR-005 | The Today view and the family display (FR-103) are usable within 2 seconds on the family tablet on home Wi-Fi (75th percentile). | Measured on the family tablet before R1. | P | R1 |
 | NFR-006 | In child mode, sound starts within 300 ms of a tap on a cached page. | Measured on the family tablet or phone. | P | R2 |
 | NFR-007 | Child mode plays cached pages without a network. The Today view shows the current plan without a network (read-only), and status changes made offline are saved when the network returns. | Test with network off: the voice book plays; marking "done" offline appears after reconnection, and no change is lost. | P | R1 (dashboard) / R2 (child) |
 | NFR-008 | The dashboard meets WCAG 2.2 level AA. | An accessibility audit before R1. | P | R1 |
 | NFR-009 | Child-mode touch targets are at least 25% of the shorter screen side (2–4 tiles) and at least 12% (5–6 tiles), with gaps between tiles. | Layout check on the family devices at each tile count. | P | R2 |
 | NFR-010 | All audio is levelled to one loudness target, so no clip is much louder than another. The in-app level never goes above that target. A parent sets the level. | Measurement: every stored clip is within ±2 dB of the target. | P | R1 |
-| NFR-011 | Supported platforms: **the family's Android tablet through the launcher app (FR-102)** for the voice book and the dashboard; the parents' phones (platform to confirm, U-4) for the dashboard and reminders; desktop browsers for the dashboard. Support covers the latest two major OS versions. | Test matrix in Phase 3, run on the real devices before each release. | C (tablet) / U (phones) | R1 |
+| NFR-011 | Supported platforms: **the family's always-on Android tablet through the launcher app (FR-102)** is the main device, for the family display, reminders, the dashboard, and the voice book. Desktop and phone browsers can open the dashboard, but phones get no reminders by default (operator: phones are "too much distraction"). Support covers the latest two major Android versions. | Test matrix in Phase 3, run on the family tablet before each release. | C | R1 |
 | NFR-012 | No logged observation, status change, or recording is lost. There is a daily backup, and a restore is tested before R1 and every 3 months. | A restore drill brings back a test family completely. | P | R1 |
 | NFR-013 | The planner is deterministic: the same family state on the same date gives the same plan. | Run the golden fixture (§11.6) 100 times; every output is the same. | C | R1 |
 | NFR-014 | Adding a language (for example French) needs content and settings only, with no change to the structure of the family data. | A design review in Phase 3 shows that French can be turned on by configuration. | C | R1 |
 | NFR-015 | All scheduling uses the family time zone (America/Vancouver), including the daylight-saving changes. The call planner also uses Asia/Ho_Chi_Minh (Hanoi). | Tests around the March and November clock changes, and the call planner cases in FR-041. | C | R1 |
 | NFR-016 | No unapproved phrase reaches a parent in a prompt, reminder, dinner guide, or voice book. | Test: a draft phrase never appears in any output surface. | C | R1 |
-| NFR-017 | The monthly running cost stays within the operator's budget. | Phase 3 cost estimate is below the budget in U-1. | U | R1 |
+| NFR-017 | Hosting uses the family's existing Hostinger plan (one more Docker container). Paid services use free or lowest-cost options, and AI features stay off unless a parent turns them on (U-1). | Phase 3 cost estimate shows no new hosting cost and lists the monthly cost of each paid service. | C | R1 |
 | NFR-018 | Planner settings (review gaps, caps, pause limits, maximum activities) are configuration values, not fixed in code. | A parent changes a value in settings, and the next plan uses it. | P | R1 |
 | NFR-019 | A typical observation is logged in 3 taps or fewer and within 10 seconds. A parent reads the Today view in about 20 seconds. | A usability check with Jeanette and David before R1. | P | R1 |
 | NFR-020 | The dashboard interface is available in **English, Korean, and Vietnamese** (FR-100); English is the default. Hangul and Vietnamese diacritics show correctly everywhere: screens, notifications, calendar events, printed cards, and exports. | A test string set ("다 먹었어", "Con muốn uống nước à?", "bà nội") renders correctly on every output, in each interface language. | C | R1 |
@@ -238,7 +238,7 @@ The family uses an **Android tablet** for the voice book. The operator asked for
 
 | ID | Requirement | Acceptance criterion | Status | Release |
 |---|---|---|---|---|
-| FR-102 | **Tablet launcher app**: an Android app that can be set as the tablet's home (launcher) app. When the tablet starts or the home button is pressed, it opens the product directly. It shows the parent dashboard sign-in or, after a parent starts it, the voice book (FR-001). In the voice book, Android's home, back, and recent-apps buttons do not leave the app; only the parent gate (FR-005) does. A parent can reach Android settings and switch back to the normal launcher behind the same parent gate. The launcher app never uses the microphone or camera in child mode (NFR-001). | Tests on the family tablet: after a restart the product opens directly; in the voice book, home/back/recent do not leave; the parent gate opens Android settings; changing the default launcher back works. | C | R2 (child mode) / R1 (dashboard if the tablet is also used by parents) |
+| FR-102 | **Tablet launcher app**: an Android app that can be set as the tablet's home (launcher) app. When the tablet starts or the home button is pressed, it opens the product directly. It shows the family display (FR-103) when idle, the dashboard when a parent taps it, and the voice book after a parent starts it (FR-001). In the voice book, Android's home, back, and recent-apps buttons do not leave the app; only the parent gate (FR-005) does. A parent can reach Android settings and switch back to the normal launcher behind the same parent gate. The launcher app never uses the microphone or camera in child mode (NFR-001). | Tests on the family tablet: after a restart the product opens directly; in the voice book, home/back/recent do not leave; the parent gate opens Android settings; changing the default launcher back works. | C | R1 (launcher, family display, dashboard) / R2 (child-mode lock) |
 
 ---
 
@@ -290,9 +290,10 @@ The family uses an **Android tablet** for the voice book. The operator asked for
 | ID | Requirement | Acceptance criterion | Status | Release |
 |---|---|---|---|---|
 | FR-033 | **Routine slots** are editable for weekdays and weekends. The defaults are the plan's: breakfast 06:30–08:30 (Jeanette, KO), daycare 09:00–15:30 (no activities), walk and toys 16:00–17:00 (either parent), dinner and play 17:00–19:00 (David, VI), bath and bedtime 19:00–20:30 (KO and VI in separate routines). | The defaults match the plan's table. A changed time is used in the next plan. | C | R1 |
-| FR-034 | Each parent chooses reminder channels: push notification (where the device supports it) and/or a calendar feed (FR-038). | Settings save each parent's choice. Reminders arrive only on the chosen channels. | C | R1 |
+| FR-034 | Reminders appear **on the family tablet** (FR-103) by default: a short chime and a large card naming the parent, the language, and the phrase. Phone notifications and the calendar feed (FR-038) are off by default; a parent can turn them on. | With default settings, reminders appear only on the tablet. Turning on a phone channel sends them there too. | C (operator 2026-10-25) | R1 |
 | FR-035 | Each reminder names a real trigger and a phrase, in the form "At [slot], when [trigger], say [phrase] and wait." It never says only "practise". | All reminder templates follow the form. A test over 30 days finds no reminder without a trigger. | C | R1 |
-| FR-036 | Each parent has a maximum number of reminders a day (default 3, range 0–6) and quiet hours (default 20:30–06:30). No reminders go out during the daycare slot or quiet hours, or when a parent is away. | Tests: the 4th reminder of a day is not sent with the default; none is sent in quiet hours or the daycare slot. | C (limits exist) / P (numbers) | R1 |
+| FR-036 | Each parent has a maximum number of **chime** reminders a day (default 3, range 0–6) and quiet hours (default 20:30–06:30). The silent language banner on the family display (FR-103) is not a chime and does not count. No chime sounds during the daycare slot or quiet hours, or for a parent who is away. | Tests: the 4th chime of a day does not sound with the default; none sounds in quiet hours or the daycare slot; the banner stays visible. | C (limits exist) / P (numbers) | R1 |
+| FR-103 | **Always-on family display** (the idle screen of the tablet): a calm, large-text screen for the adults with (1) a constant language banner for the current slot, for example "Bố → Tiếng Việt · Mẹ → 한국어", with each parent's name; (2) the current slot's 1–3 phrases with their meanings; (3) the next activity and its time; (4) one-tap Done and Log. It has no animation, no video, no sound except reminder chimes (FR-036), and no child-facing pictures, so it does not draw Victoria's attention. It dims during the bath and bedtime slot and turns the screen off in quiet hours. Settings, content approval, export, and deletion on the tablet need a parent unlock (NFR-004). | Tests on the tablet: the banner always shows the correct people and languages for the current slot (and the swapped person after FR-019); no element moves on screen except the clock; the screen is dim in the bedtime slot and off in quiet hours; settings ask for a parent unlock. | C (operator) / P (layout, dim and off rules) | R1 |
 | FR-037 | From a reminder or the dashboard, a parent can snooze (15, 30, or 60 minutes) or move the activity (to another slot or tomorrow) in one tap. | Each option works from both places. | C | R1 |
 | FR-038 | Each parent has a private **calendar feed** with the routine slots and that day's focus for the next 7 days. The feed address is secret and can be replaced. | A calendar app shows the events. After the address is replaced, the old address returns nothing. | C | R1 |
 | FR-039 | **Away**: a parent sets away dates. Their activities are offered to the other parent (as a swap) or skipped. The away parent gets no reminders. | Test: with David away, dinner activities show as offers to Jeanette; David receives nothing. | C | R1 |
@@ -311,7 +312,7 @@ The family uses an **Android tablet** for the voice book. The operator asked for
 | FR-045 | **Recording consent**: before any recording of a person is saved, a consent record exists for that speaker: who, the date, and how consent was given. For a grandparent, a parent records the consent that the grandparent gave. | Test: saving a recording for a speaker without consent is blocked with a clear message. | C | R1 |
 | FR-046 | Content for grandparents reaches them through a parent (share text, a voice message, or a printed card). A grandparent account is **optional** (FR-101); no grandparent ever needs one. | Every grandparent prompt can be shared and printed without a grandparent account. | C (revised by the operator 2026-10-25) | R1 |
 | FR-047 | Child mode can read only approved voice-book content. It cannot read the log, the plan, reviews, or settings. | A security test from child mode cannot reach any of these. | C | R2 |
-| FR-101 | **Grandparent account (optional)**: a parent can invite a grandparent. The grandparent signs in with the same strong sign-in as parents (NFR-004) and uses the dashboard in their chosen language (FR-100). A grandparent can: see the week plan and their side's prompts; log a grandparent contact; log an observation; record or upload their own voice with consent already on file. A grandparent cannot: change the plan, content, or settings; see other adults' consent records; export or delete data; start child mode. | Security tests: each allowed action works; each blocked action is refused. A parent can remove the account, and the grandparent's recordings follow FR-048. | C (operator) / U (release, U-9) | U-9 (default R1) |
+| FR-101 | **Grandparent account (optional)**: a parent can invite a grandparent. The grandparent signs in with the same strong sign-in as parents (NFR-004) and uses the dashboard in their chosen language (FR-100). A grandparent can: see the week plan and their side's prompts; log a grandparent contact; log an observation; record or upload their own voice with consent already on file. A grandparent cannot: change the plan, content, or settings; see other adults' consent records; export or delete data; start child mode. | Security tests: each allowed action works; each blocked action is refused. A parent can remove the account, and the grandparent's recordings follow FR-048. | C (operator) | R1 |
 | FR-048 | Either parent can delete any speaker's recordings. If a speaker withdraws consent, a parent records it, and all that speaker's recordings are removed from use at once and deleted from storage and backups within 30 days. | Test: after withdrawal, the recordings never play; storage shows them gone within 30 days. | C (withdrawal) / P (30 days) | R1 |
 
 ---
@@ -335,7 +336,7 @@ The family uses an **Android tablet** for the voice book. The operator asked for
 | FR-055 | Each monthly theme has a concept set of 15–25 concepts, prepared and approved before the theme starts (§17). Parents can add or remove concepts. | Each theme has 15–25 approved concepts 7 days before its start date. | C (themes) / P (count, 7 days) | R1 |
 | FR-056 | Every phrase starts as **draft**. Only the language's content approver (Jeanette for KO, David for VI) can mark it **approved**. Only approved phrases appear in activities, reminders, the dinner guide, cards, and the voice book. | Test: a draft phrase never appears in those outputs (NFR-016). | C | R1 |
 | FR-057 | **Parent phrase cards** ("how to say it") for each theme: child-directed phrases, recast examples, songs, and short games. Prompts are models and choices, not quizzes: at most 1 question for every 3 prompts in a day's activities. | A content check of 30 generated days finds the ratio respected. | C (no quiz) / P (ratio) | R1 |
-| FR-058 | **Grandparent prompts** are written in the grandparents' language (Korean for the Korean side, Vietnamese for the Vietnamese side) and approved by the matching parent. Each has a **Share** action (copy text for KakaoTalk or Zalo) and a **Print** action (a one-page card: a picture, 3 phrases, 1 song). | A Korean prompt shares and prints with correct Hangul; a Vietnamese prompt with correct diacritics (NFR-020). | P (language of prompts, see U-3) | R1 |
+| FR-058 | **Grandparent prompts** are written in the grandparents' language (Korean for the Korean side, Vietnamese for the Vietnamese side) and approved by the matching parent. Each has a **Share** action (copy text for KakaoTalk or Zalo) and a **Print** action (a one-page card: a picture, 3 phrases, 1 song). | A Korean prompt shares and prints with correct Hangul; a Vietnamese prompt with correct diacritics (NFR-020). | C (U-3) | R1 |
 
 ---
 
@@ -544,7 +545,8 @@ Related: FR-014, FR-032, FR-045, FR-047, FR-048, FR-087, FR-088, NFR-001 to NFR-
 
 | Screen | Description | Main requirements |
 |---|---|---|
-| Sign-in | Invitation link, then strong sign-in | FR-044, NFR-004 |
+| Family display (tablet idle screen) | Language banner for the current slot ("Bố → Tiếng Việt · Mẹ → 한국어"), current phrases and meanings, next activity, one-tap Done and Log; calm and static; dim at bedtime, off in quiet hours | FR-103, FR-034, FR-036 |
+| Sign-in | Invitation link, then strong sign-in; a parent unlock on the tablet for settings, approval, export, and deletion | FR-044, NFR-004, FR-103 |
 | Today | Age and theme at the top; "Jeanette" and "David" cards in slot order; each card has the phrase, trigger, what to say back, reason, and Done / Skip / Move / Adapt; a dinner-guide button; a grandparent item; a quiet note when there is one | FR-015 to FR-019, FR-029 |
 | Tomorrow | The same layout, read-only | FR-020 |
 | Week | 7 columns; slots, people, grandparent contacts; neutral counts | FR-021, FR-040, FR-042 |
@@ -624,7 +626,7 @@ Each scenario must pass before its release.
 
 ### 19.1 R1 — Parent core
 
-Today, Tomorrow, Week; activity status and swap; quick log (tap) and log view; monthly review; doctor page; routine slots; reminders (push where supported, calendar feed); away and light days; content model with the starter set and themes; content approval; family overrides; parent and grandparent recordings with consent; TTS fallback after approval; grandparent prompts (share, print), call planner, contact log; the interface in English, Korean, and Vietnamese (FR-100); optional grandparent accounts (FR-101, if U-9 is accepted); the tablet launcher app for the dashboard (FR-102, dashboard part); the planner and dinner guide with the golden fixture; export and deletion; service register; offline Today view.
+Today, Tomorrow, Week; activity status and swap; quick log (tap) and log view; monthly review; doctor page; routine slots; reminders (push where supported, calendar feed); away and light days; content model with the starter set and themes; content approval; family overrides; parent and grandparent recordings with consent; TTS fallback after approval; grandparent prompts (share, print), call planner, contact log; the interface in English, Korean, and Vietnamese (FR-100); optional grandparent accounts (FR-101); the tablet launcher app and the always-on family display (FR-102, FR-103); the planner and dinner guide with the golden fixture; export and deletion; service register; offline Today view.
 
 FRs: all FRs not listed under R2 or Later.
 
@@ -658,15 +660,15 @@ AI phrase drafts (FR-084); AI monthly summary draft (FR-086); another caregiver 
 
 | ID | Question | Recommended default | Needed by |
 |---|---|---|---|
-| U-1 | Monthly running cost | **Partly answered (2026-10-25):** hosting uses the family's existing Hostinger plan (another Docker container), so hosting adds no new cost. Still open: a monthly limit for paid services (TTS, AI, speech-to-text). Default: free or lowest-cost options; AI features stay off. | Phase 3 |
+| U-1 | Monthly running cost | **Answered (2026-10-25):** hosting on the family's existing Hostinger plan (another Docker container); paid services use the default: free or lowest-cost options, AI features off. | Closed |
 | U-2 | Interface language of the dashboard | **Answered:** English by default, with Korean and Vietnamese available for each adult, so grandparents can use it (FR-100, NFR-020). | Closed |
 | U-3 | Grandparent prompts in the grandparents' language | **Accepted with U-2:** Korean prompts for the Korean side, Vietnamese for the Vietnamese side (FR-058). | Closed |
-| U-4 | Devices | **Partly answered:** an Android tablet with a launcher app (FR-102). Still open: iPhone or Android for each parent's phone (this affects reminders, A-5). | Phase 3 |
+| U-4 | Devices | **Answered:** one always-on Android tablet with a launcher app is the main device for reminders, the dashboard, and the voice book (FR-102, FR-103). Phones are not used for reminders. | Closed |
 | U-5 | French revisit reminder | **Answered: yes**, a dashboard note in June 2027 and at age 3 (June 2028). | Closed |
 | U-6 | Another caregiver role (for example, a babysitter) | Later | Later |
 | U-7 | Victoria's nickname and the family names for the grandparents | **Answered:** the parents enter them at setup (FR-053). | Closed |
-| U-8 | Data region: Hostinger has no Canadian data centre. Accept a US or other region for the family's data and recordings? | Accept, with the nearest region (USA) and everything else in NFR-003 and §15 unchanged. The service register (FR-096) records it. | Phase 3 |
-| U-9 | When do grandparent accounts (FR-101) arrive? | R1, because the interface languages (FR-100) are already in R1 and the role is small. | Phase 3 |
+| U-8 | Data region: Hostinger has no Canadian data centre | **Answered: accepted.** The family data and recordings can be in a US region; NFR-003 and §15 stay unchanged; the service register (FR-096) records it. | Closed |
+| U-9 | When do grandparent accounts (FR-101) arrive? | **Answered: R1.** | Closed |
 
 ### 20.2 Assumptions (A)
 
@@ -676,7 +678,7 @@ AI phrase drafts (FR-084); AI monthly summary draft (FR-086); another caregiver 
 | A-2 | The parents will log about 1–3 moments a day if it takes 10 seconds or less. | If logging is rare, the planner relies more on exposures, and the review summaries are thinner. |
 | A-3 | Grandparents are happy to receive prompts through KakaoTalk and Zalo and to send voice messages. | The print card becomes the main path. |
 | A-4 | A Northern Vietnamese TTS voice of acceptable quality exists. | Without one, Vietnamese depends on family recordings only (FR-077 stays off). |
-| A-5 | Home Screen web apps on the family's iPhones get reliable push notifications. | The calendar feed becomes the main reminder channel. |
+| A-5 | The tablet stays on, plugged in, and in a room where both parents see it during the routine slots (kitchen or living room). | If the parents cannot see it, they can turn on the phone channel or the calendar feed (FR-034). |
 | A-6 | R1 starts after November 2026. | See the timing note in §19.1. |
 
 ### 20.3 Validation needs (for Phase 3, from Phase 1 F.3)
