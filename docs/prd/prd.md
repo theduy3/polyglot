@@ -5,7 +5,7 @@
 | Bean | `polyglot-8kty` (epic `polyglot-f5m1`) |
 | Builds on | [Phase 1 discovery](../discovery/phase-1-discovery.md), approved by the operator 2026-10-25 ("Phase 1 approved") |
 | Sources | [Brief](../source/victoria-brief.md) · [12-month plan](../source/victoria-12-month-plan.md) |
-| Status | Draft for operator review. **Not approved.** Phase 3 does not start until the operator approves this PRD in writing. |
+| Status | **Approved by the operator, 2026-10-25: "phase 2 approved".** |
 | Scope limit | Requirements only. No technology, vendor, framework, or hosting choice appears here (brief §10). Data entities are conceptual (§14). |
 
 ## How to read this document
