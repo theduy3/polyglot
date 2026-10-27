@@ -1,7 +1,7 @@
 ---
 # polyglot-8kty
 title: 'Victoria Phase 2: PRD and detailed specifications'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - gate:operator
     - role:claude
 created_at: 2026-10-26T04:29:14Z
-updated_at: 2026-10-26T04:29:14Z
+updated_at: 2026-10-27T04:10:49Z
 parent: polyglot-f5m1
 blocked_by:
     - polyglot-7nl9
@@ -39,6 +39,10 @@ Deliverable: `docs/prd/` with `prd.md` and the spec files it names. Do not start
 - [ ] All 20 §10 Phase 2 sections are present, plus the 3 sample journeys.
 - [ ] No technology choices (those belong to Phase 3). Data entities stay conceptual (§10 item 14).
 - [ ] An operator approval line (date + quote) is added here before Phase 3 may start.
+
+## Progress
+- 2026-10-25: PRD written in-session (same route as Phase 1; the fleet cannot target this repo yet). File: `docs/prd/prd.md`, branch `phase-2-prd`. 102 FRs, 20 NFRs. Operator answers 2026-10-25 added (Hostinger Docker hosting, EN/KO/VI interface, optional grandparent accounts, Android tablet launcher APK, French reminders at 24 months and age 3, nicknames at setup). Second answers 2026-10-25: U-1 default, U-8 accepted (US region), U-9 R1, U-4 always-on Android tablet for reminders, no phones (new FR-103 family display). 103 FRs, 20 NFRs. Only U-6 (babysitter role, Later) stays open. Fleet reviewer/verifier pass NOT run; the operator is the reviewer.
+- Approved 2026-10-25: "phase 2 approved" (operator). Phase 3 (polyglot-aqbb) is unblocked.
 
 ## evidence
 PR `evidence:` line: list the `docs/prd/` files; a traceability table (Phase 1 decision → requirement IDs); requirement count; `npx markdownlint-cli2 "docs/prd/**/*.md"` exit 0 (or "not run" stated). Merge waits for the operator approval line.
