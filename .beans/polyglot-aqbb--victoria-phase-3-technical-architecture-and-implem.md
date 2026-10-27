@@ -1,7 +1,7 @@
 ---
 # polyglot-aqbb
 title: 'Victoria Phase 3: technical architecture and implementation plan'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - gate:operator
     - role:claude
 created_at: 2026-10-26T04:29:18Z
-updated_at: 2026-10-26T04:29:18Z
+updated_at: 2026-10-27T04:17:21Z
 parent: polyglot-f5m1
 blocked_by:
     - polyglot-8kty
@@ -35,6 +35,10 @@ Evaluate all 14 §10 Phase 3 items, including technology stack, content-manageme
 - [ ] Each ADR records the options, the decision, and the consequences.
 - [ ] The Phase 4 proposed bean list marks the beans that need `verify: formal` (state machines, migrations, retry/notification watchers).
 - [ ] An operator approval line (date + quote) is added here before any Phase 4 bean is written.
+
+## Progress
+- 2026-10-25: Architecture written in-session (same route as Phases 1–2). Files: `docs/architecture/architecture.md`, `docs/architecture/implementation-plan.md`, `docs/adr/0001`–`0012`. Branch `phase-3-architecture`. 28 proposed Phase 4 beans (8 marked verify: formal). Fleet reviewer/verifier pass NOT run; the operator is the reviewer.
+- Operator approval: PENDING. Add here as `Approved YYYY-MM-DD: "<quote>"`. No Phase 4 bean is written and no code starts until then (brief §10: development needs explicit authorisation).
 
 ## evidence
 PR `evidence:` line: list the architecture docs and ADR files; a requirement → component coverage table with no gaps; the count of proposed Phase 4 beans; `npx markdownlint-cli2 "docs/architecture/**/*.md" "docs/adr/**/*.md"` exit 0 (or "not run" stated). Merge waits for the operator approval line.
